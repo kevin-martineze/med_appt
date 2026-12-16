@@ -1,0 +1,196 @@
+/* Base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Main navigation bar: fixed at the top of every page */
+nav {
+    padding: 1.5rem;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(13, 33, 63, 0.08);
+    z-index: 10;
+}
+
+/* Logo */
+.nav__logo {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #0d213f;
+    cursor: pointer;
+}
+
+.nav__logo a {
+    color: #0d213f;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav__logo span {
+    color: #3685fb;
+}
+
+/* Hamburger icon, only on small screens */
+.nav__icon {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* Navigation links */
+.nav__links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.link a {
+    padding: 0 1rem;
+    color: #0d213f;
+    transition: 0.3s;
+}
+
+.link a:hover,
+.link a:focus-visible {
+    color: #3685fb;
+}
+
+/* Buttons */
+.btn1 {
+    border: 2px solid #3685fb;
+    background-color: white;
+    color: black;
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn1:hover,
+.btn1:focus-visible {
+    background-color: #3685fb;
+    color: white;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .nav__icon {
+        display: block;
+    }
+
+    .nav__links {
+        display: none;
+    }
+
+    .nav__links.active {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #fff;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        animation: slideDown 0.5s ease-in-out;
+    }
+}
+
+@keyframes slideDown {
+    0% {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav__links.active {
+        animation: none;
+    }
+}
+
+/* Logout button */
+.btn2 {
+    border: 2px solid #3685fb;
+    background-color: white;
+    color: black;
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn2:hover,
+.btn2:focus-visible {
+    background-color: #3685fb;
+    color: white;
+}
+
+/* Hamburger rendered as a button for keyboard users */
+button.nav__icon {
+    border: none;
+    background: none;
+    color: #0d213f;
+}
+
+/* Welcome message with profile dropdown */
+.welcome-user {
+    position: relative;
+}
+
+.welcome-btn {
+    border: none;
+    background: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #0d213f;
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    list-style: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 20;
+    min-width: 170px;
+    padding: 8px 0;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-radius: 6px;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 8px 16px;
+    color: #0d213f;
+}
+
+.dropdown-menu li a:hover,
+.dropdown-menu li a:focus-visible {
+    background-color: #f0f6ff;
+    color: #2190ff;
+}

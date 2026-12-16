@@ -1,0 +1,96 @@
+/* Styles for the container holding the profile information */
+.profile-container {
+    max-width: 420px;
+    margin: 140px auto 60px;
+    padding: 20px;
+    background-color: #f5f8fc;
+    border-radius: 10px;
+}
+
+.profile-container h1 {
+    margin: 8px 0 12px;
+    font-size: 26px;
+}
+
+.profile-container h2 {
+    margin: 0 0 16px;
+    font-size: 22px;
+}
+
+.profile-container form {
+    margin-bottom: 20px;
+}
+
+/* Labels stacked vertically */
+.profile-container label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.profile-container input[type="text"],
+.profile-container input[type="email"] {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.profile-container input:disabled {
+    background-color: #eceff3;
+    color: #5b6472;
+}
+
+/* Buttons */
+.profile-container button {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+    background-color: #2190ff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.profile-container button.profile-cancel {
+    background-color: #fff;
+    color: #0d213f;
+    border: 1px solid #c9ced6;
+}
+
+/* Read-only profile details */
+.profile-details {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(13, 33, 63, 0.08);
+}
+
+.profile-details p {
+    margin-bottom: 10px;
+}
+
+.profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #2190ff;
+    color: #fff;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.profile-error {
+    color: #c62828;
+    font-size: 14px;
+}

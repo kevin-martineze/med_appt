@@ -1,0 +1,61 @@
+/* Notification card fixed at the bottom right of every page */
+.appointment-card {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 320px;
+  max-height: 70vh;
+  overflow-y: auto;
+  background-color: #fff;
+  border-left: 5px solid #2190ff;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(13, 33, 63, 0.18);
+}
+
+.appointment-card__content {
+  position: relative;
+  padding: 18px 20px;
+}
+
+.appointment-card__title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #0d213f;
+}
+
+.appointment-card__message {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #414146;
+}
+
+.appointment-card__item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.appointment-card__close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.appointment-card__close:hover {
+  color: #0d213f;
+}
+
+@media (max-width: 480px) {
+  .appointment-card {
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}

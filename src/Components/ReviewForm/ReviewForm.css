@@ -1,0 +1,166 @@
+.reviews-container {
+  max-width: 1000px;
+  margin: 140px auto 60px;
+  padding: 0 20px;
+}
+
+.reviews-container h1 {
+  font-size: 32px;
+  color: #0d213f;
+}
+
+.reviews-intro {
+  margin: 6px 0 24px;
+  color: #5b6472;
+}
+
+.reviews-table-wrapper {
+  overflow-x: auto;
+}
+
+.reviews-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.reviews-table th,
+.reviews-table td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.reviews-table th {
+  background-color: #f0f6ff;
+  color: #0d213f;
+  font-weight: 600;
+}
+
+.feedback-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2190ff;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.feedback-btn:hover:not(:disabled) {
+  background-color: #0b6fd6;
+}
+
+.feedback-btn:disabled {
+  background-color: #c9ced6;
+  color: #5b6472;
+  cursor: not-allowed;
+}
+
+.review-given {
+  max-width: 280px;
+}
+
+.review-given span {
+  display: block;
+}
+
+.review-stars {
+  color: #f5a623;
+  letter-spacing: 2px;
+}
+
+.review-pending {
+  color: #8a93a1;
+}
+
+/* Feedback form */
+.give-review {
+  max-width: 520px;
+  margin: 32px auto 0;
+  padding: 28px;
+  background-color: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(13, 33, 63, 0.08);
+}
+
+.give-review h2 {
+  margin-bottom: 4px;
+  font-size: 22px;
+}
+
+.give-review__doctor {
+  margin-bottom: 16px;
+  color: #5b6472;
+}
+
+.give-review__field {
+  margin-bottom: 16px;
+}
+
+.give-review__field label,
+.give-review__label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.give-review__field input,
+.give-review__field textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.warning {
+  margin-bottom: 12px;
+  color: #c62828;
+}
+
+.star-rating {
+  display: flex;
+  gap: 4px;
+}
+
+.star {
+  border: none;
+  background: none;
+  font-size: 30px;
+  line-height: 1;
+  color: #d1d5db;
+  cursor: pointer;
+}
+
+.star.filled {
+  color: #f5a623;
+}
+
+.give-review__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-submit,
+.btn-cancel {
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn-submit {
+  border: none;
+  background-color: #2190ff;
+  color: #fff;
+}
+
+.btn-cancel {
+  border: 1px solid #c9ced6;
+  background-color: #fff;
+  color: #0d213f;
+}
