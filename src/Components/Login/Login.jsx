@@ -59,6 +59,18 @@ const Login = () => {
         sessionStorage.setItem('auth-token', json.authtoken);
         sessionStorage.setItem('email', email);
 
+        // Load the user's name and phone so other components can prefill forms
+        try {
+          const userRes = await fetch(`${API_URL}/api/auth/user`, { headers: { Email: email } });
+          if (userRes.ok) {
+            const user = await userRes.json();
+            sessionStorage.setItem('name', user.name);
+            sessionStorage.setItem('phone', user.phone);
+          }
+        } catch {
+          // The profile details are optional for login
+        }
+
         // Redirect to home page and reload the window
         navigate('/');
         window.location.reload();

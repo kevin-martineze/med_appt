@@ -216,7 +216,7 @@
   background-color: #c62828;
 }
 
-.popup-close {
+.doctorbg .popup-close {
   float: right;
   width: auto;
   padding: 0 10px;
@@ -226,7 +226,7 @@
   color: #414146;
 }
 
-.popup-close:hover {
+.doctorbg .popup-close:hover {
   background: #f0f0f0;
 }
 
@@ -243,4 +243,30 @@
   border: 1px solid #ccc;
   border-radius: 4px;
   font-size: 15px;
+}
+
+/* Booked appointment details inside the popup */
+.bookedInfo {
+  max-width: 380px;
+  margin: 12px auto 20px;
+  padding: 16px 20px;
+  background-color: #f5f8fc;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.bookedInfo p {
+  margin-bottom: 4px;
+}
+
+.bookedInfo .cancel-appointment-btn {
+  margin-top: 10px;
+}
+
+.doctorbg .cancel-appointment-btn {
+  background-color: #c62828;
+}
+
+.doctorbg .cancel-appointment-btn:hover {
+  background-color: #a31f1f;
 }

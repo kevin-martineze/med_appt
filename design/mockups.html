@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayHealthy — Layout mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d213f;
+    --blue: #2190ff;
+    --blue-soft: #e8f2ff;
+    --muted: #5b6472;
+    --line: #d9dee6;
+    --error: #c62828;
+    --ok: #1b7f4b;
+    --canvas: #eef0f3;
+    --spec: #e5197d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--canvas); font-family: "Poppins", sans-serif; color: var(--ink); padding: 40px; }
+  .board { display: flex; flex-direction: column; gap: 56px; align-items: flex-start; }
+  .sheet { background: var(--canvas); padding: 28px 32px 36px; }
+  .sheet-head { font-family: "Inter", sans-serif; display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .sheet-head h1 { font-size: 15px; font-weight: 600; color: #333; }
+  .sheet-head span { font-size: 12px; color: #8a8f98; }
+  .frames { display: flex; gap: 40px; align-items: flex-start; flex-wrap: nowrap; }
+  .frame-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .frame-label { font-family: "Inter", sans-serif; font-size: 11px; color: #7b818b; }
+  .frame { background: #fff; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); position: relative; overflow: hidden; }
+  .notes { font-family: "Inter", sans-serif; font-size: 12px; color: #4a4f57; background: #fffbe6; border: 1px solid #f0e2a0; border-radius: 6px; padding: 12px 14px; width: 250px; line-height: 1.5; }
+  .notes b { display: block; margin-bottom: 4px; color: #333; }
+  .notes ul { padding-left: 16px; }
+  .spec { position: absolute; font-family: "Inter", sans-serif; font-size: 10px; font-weight: 600; color: #fff; background: var(--spec); padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+  .spec-line-h { position: absolute; height: 1px; background: var(--spec); }
+  .spec-line-v { position: absolute; width: 1px; background: var(--spec); }
+  .swatches { display: flex; gap: 10px; margin-top: 4px; }
+  .sw { display: flex; flex-direction: column; gap: 4px; font-family: "Inter", sans-serif; font-size: 10px; color: #555; }
+  .sw i { display: block; width: 44px; height: 28px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.08); }
+
+  /* Navbar */
+  .nav { height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; border-bottom: 1px solid #eef1f5; }
+  .logo { font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .logo .dot { color: var(--blue); }
+  .logo svg { width: 22px; height: 22px; fill: var(--blue); }
+  .links { display: flex; align-items: center; gap: 28px; font-size: 15px; font-weight: 500; }
+  .links a { color: var(--ink); text-decoration: none; position: relative; }
+  .links a.hover { color: var(--blue); }
+  .links a.hover::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--blue); border-radius: 2px; }
+  .pill { border: 2px solid var(--blue); border-radius: 999px; padding: 6px 18px; font-size: 14px; font-weight: 600; background: #fff; color: var(--ink); }
+  .pill.solid { background: var(--blue); color: #fff; }
+  .mobile { width: 300px; }
+  .mobile .nav { padding: 0 18px; height: 60px; }
+  .mobile .logo { font-size: 19px; }
+  .menu { padding: 10px 18px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; font-weight: 500; box-shadow: 0 8px 14px rgba(13,33,63,0.08); }
+  .menu .pill { text-align: center; }
+
+  /* Forms */
+  .form-frame { width: 440px; padding: 36px 40px 40px; }
+  .form-frame h2 { font-size: 26px; font-weight: 700; color: #2c5d86; letter-spacing: 0.06em; text-align: center; }
+  .form-frame .sub { text-align: center; font-size: 13px; color: var(--muted); margin: 6px 0 22px; }
+  .form-frame .sub a { color: var(--blue); font-weight: 600; text-decoration: none; }
+  .field { margin-bottom: 14px; position: relative; }
+  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .input { height: 40px; border: 1px solid var(--line); border-radius: 6px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #9aa1ab; }
+  .input.filled { color: var(--ink); }
+  .input.focus { border: 2px solid var(--blue); box-shadow: 0 0 0 3px rgba(33,144,255,0.15); }
+  .input.error { border: 2px solid var(--error); }
+  .msg { font-size: 11.5px; margin-top: 4px; }
+  .msg.err { color: var(--error); }
+  .msg.ok { color: var(--ok); }
+  .dropdown { position: absolute; left: 0; right: 0; top: 68px; background: #fff; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 10px 20px rgba(13,33,63,0.12); z-index: 2; font-size: 13px; }
+  .dropdown div { padding: 9px 12px; }
+  .dropdown div.sel { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+  .btns { display: flex; gap: 10px; margin-top: 18px; }
+  .btn { height: 40px; padding: 0 22px; border-radius: 6px; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .btn.primary { background: #007bff; color: #fff; flex: 1; }
+  .btn.danger { background: #dc3545; color: #fff; }
+  .reqs { font-size: 11.5px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+  .reqs .ok { color: var(--ok); }
+  .eye { width: 18px; height: 18px; stroke: #6b7280; fill: none; stroke-width: 2; }
+  .forgot { text-align: center; font-size: 13px; margin-top: 14px; }
+  .forgot a { color: var(--blue); text-decoration: none; font-weight: 500; }
+
+  /* Appointment booking */
+  .search-frame { width: 760px; padding: 40px 48px 56px; text-align: center; }
+  .search-frame h3 { font-size: 26px; font-weight: 700; }
+  .search-frame .icon { font-size: 80px; color: var(--blue); margin: 12px 0; }
+  .searchbar { width: 520px; margin: 0 auto; height: 52px; border: 2px solid var(--blue); border-radius: 10px; display: flex; align-items: center; padding: 0 16px; gap: 10px; font-size: 14px; color: var(--ink); text-align: left; box-shadow: 0 0 0 4px rgba(33,144,255,0.12); }
+  .results { width: 520px; margin: 6px auto 0; border: 1px solid var(--line); border-radius: 10px; text-align: left; box-shadow: 0 12px 24px rgba(13,33,63,0.1); overflow: hidden; }
+  .results div { display: flex; justify-content: space-between; padding: 11px 16px; font-size: 13.5px; border-bottom: 1px solid #f0f2f5; }
+  .results div:last-child { border-bottom: none; }
+  .results div.hl { background: var(--blue-soft); }
+  .results small { font-size: 10px; color: #8a93a1; letter-spacing: 0.08em; }
+  .cards { display: flex; gap: 20px; padding: 32px; width: 760px; }
+  .card { width: 220px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .card .top { padding: 20px 18px 16px; text-align: center; }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--blue-soft); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+  .avatar svg { width: 34px; height: 34px; fill: var(--blue); }
+  .card .name { font-weight: 700; font-size: 15px; }
+  .card .spec-t { color: var(--blue); font-size: 13px; font-weight: 500; }
+  .card .meta { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .stars { color: #f5a623; font-size: 14px; letter-spacing: 2px; margin-top: 4px; }
+  .book { background: var(--blue); color: #fff; text-align: center; padding: 10px; font-size: 14px; font-weight: 600; }
+  .book small { display: block; font-size: 11px; font-weight: 400; opacity: 0.9; }
+  .book.cancel { background: var(--error); }
+
+  /* Reviews */
+  .reviews-frame { width: 900px; padding: 36px 40px 44px; }
+  .reviews-frame h3 { font-size: 26px; font-weight: 700; margin-bottom: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; background: #f0f6ff; padding: 12px; font-weight: 600; }
+  td { padding: 12px; border-bottom: 1px solid #edf0f4; vertical-align: middle; }
+  .fb { display: inline-block; background: var(--blue); color: #fff; border-radius: 6px; padding: 6px 14px; font-size: 12.5px; font-weight: 600; }
+  .fb.off { background: #c9ced6; color: #5b6472; }
+  .review-card { width: 380px; border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin: 22px auto 0; box-shadow: 0 8px 20px rgba(13,33,63,0.08); }
+  .review-card h4 { font-size: 17px; }
+  .review-card p { font-size: 12.5px; color: var(--muted); margin: 2px 0 14px; }
+  .textarea { height: 76px; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: 13px; }
+  .big-stars { color: #f5a623; font-size: 24px; letter-spacing: 3px; }
+  .big-stars span { color: #d1d5db; }
+</style>
+</head>
+<body>
+<div class="board">
+
+<!-- 1. Navigation bar -->
+<section class="sheet" id="navbar_design">
+  <div class="sheet-head"><h1>01 · Navigation Bar</h1><span>Desktop 1200 · Mobile 300 · Poppins</span></div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <div class="frame-label">Navbar / Desktop / Logged out</div>
+      <div class="frame" style="width:900px">
+        <div class="nav">
+          <div class="logo">StayHealthy
+            <svg viewBox="0 0 1000 1000"><path d="M500 50a150 150 0 1 1 0 300a150 150 0 1 1 0-300zm-240 420h480c88 0 160 72 160 160v320H100V630c0-88 72-160 160-160zm110 90v130a90 90 0 1 0 180 0V560h-60v130a30 30 0 1 1-60 0V560z"/></svg><span class="dot">.</span></div>
+          <div class="links">
+            <a href="#">Home</a><a href="#" class="hover">Appointments</a><a href="#">Reviews</a>
+            <span class="pill">Sign Up</span><span class="pill solid">Login</span>
+          </div>
+        </div>
+        <div class="spec-line-v" style="left:893px;top:0;height:72px"></div>
+        <span class="spec" style="left:862px;top:4px">72</span>
+        <div class="spec-line-h" style="left:0;top:66px;width:40px"></div>
+        <span class="spec" style="left:6px;top:50px">40</span>
+        <span class="spec" style="left:520px;top:54px">gap 28</span>
+      </div>
+      <div class="frame-label" style="margin-top:14px">Navbar / Desktop / Logged in</div>
+      <div class="frame" style="width:900px">
+        <div class="nav">
+          <div class="logo">StayHealthy
+            <svg viewBox="0 0 1000 1000"><path d="M500 50a150 150 0 1 1 0 300a150 150 0 1 1 0-300zm-240 420h480c88 0 160 72 160 160v320H100V630c0-88 72-160 160-160zm110 90v130a90 90 0 1 0 180 0V560h-60v130a30 30 0 1 1-60 0V560z"/></svg><span class="dot">.</span></div>
+          <div class="links">
+            <a href="#">Home</a><a href="#">Appointments</a><a href="#">Reviews</a>
+            <a href="#" style="font-weight:600">Welcome, sofia ▾</a><span class="pill">Logout</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-wrap">
+      <div class="frame-label">Navbar / Mobile / Menu open</div>
+      <div class="frame mobile">
+        <div class="nav"><div class="logo">StayHealthy<span class="dot">.</span></div><span style="font-size:22px">✕</span></div>
+        <div class="menu"><span>Home</span><span style="color:var(--blue)">Appointments</span><span>Reviews</span><span class="pill">Sign Up</span><span class="pill solid">Login</span></div>
+      </div>
+    </div>
+    <div class="notes"><b>Navigation bar</b>
+      <ul><li>Fixed at the top of every route, height 72 px.</li><li>Links: Home, Appointments, Reviews, Sign Up, Login.</li><li>Hover and active: blue text with a 2 px underline.</li><li>After login, Sign Up and Login change to the user name and Logout.</li><li>Below 768 px the links collapse into a menu button.</li></ul>
+      <div class="swatches"><div class="sw"><i style="background:#0d213f"></i>#0D213F</div><div class="sw"><i style="background:#2190ff"></i>#2190FF</div><div class="sw"><i style="background:#e8f2ff"></i>#E8F2FF</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Sign up form -->
+<section class="sheet" id="signup_form_design">
+  <div class="sheet-head"><h1>02 · Sign Up form</h1><span>Default · Validation states</span></div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <div class="frame-label">Sign Up / Role dropdown open</div>
+      <div class="frame form-frame">
+        <h2>Sign Up</h2>
+        <div class="sub">Already a member? <a href="#">Login</a></div>
+        <div class="field"><label>Role</label><div class="input focus filled">Patient <span>▴</span></div>
+          <div class="dropdown"><div>Doctor</div><div class="sel">Patient</div><div>Admin</div></div></div>
+        <div class="field" style="margin-top:124px"><label>Name</label><div class="input filled">Sofia Ramirez</div></div>
+        <div class="field"><label>Phone</label><div class="input">Enter your 10-digit phone number</div></div>
+        <div class="field"><label>Email</label><div class="input">Enter your email</div></div>
+        <div class="field"><label>Password</label><div class="input">Enter your password <svg class="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div></div>
+        <div class="btns"><div class="btn primary">Submit</div><div class="btn danger">Reset</div></div>
+      </div>
+    </div>
+    <div class="frame-wrap">
+      <div class="frame-label">Sign Up / Validation errors</div>
+      <div class="frame form-frame">
+        <h2>Sign Up</h2>
+        <div class="sub">Already a member? <a href="#">Login</a></div>
+        <div class="field"><label>Role</label><div class="input filled">Patient <span>▾</span></div></div>
+        <div class="field"><label>Name</label><div class="input filled">Sofia Ramirez</div><div class="msg ok">✓ Looks good</div></div>
+        <div class="field"><label>Phone</label><div class="input error filled">55123</div><div class="msg err">Phone number must be exactly 10 digits.</div></div>
+        <div class="field"><label>Email</label><div class="input error filled">sofia@example</div><div class="msg err">Enter a valid email, for example user@example.com.</div></div>
+        <div class="field"><label>Password</label><div class="input error filled">••••• <svg class="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="msg err">Password must be at least 8 characters.</div></div>
+        <div class="btns"><div class="btn primary">Submit</div><div class="btn danger">Reset</div></div>
+      </div>
+    </div>
+    <div class="notes"><b>Sign Up form</b>
+      <ul><li>All fields are required; labels sit above each input.</li><li>Role is a dropdown: Doctor, Patient or Admin.</li><li>Errors appear under the field in red after Submit.</li><li>Phone accepts digits only, exactly 10.</li><li>Focus ring: 2 px #2190FF with a soft halo.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Login form -->
+<section class="sheet" id="login_form_design">
+  <div class="sheet-head"><h1>03 · Login form</h1><span>Default · Password visible · Errors</span></div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <div class="frame-label">Login / Default</div>
+      <div class="frame form-frame">
+        <h2>Login</h2>
+        <div class="sub">Are you a new member? <a href="#">Sign Up Here</a></div>
+        <div class="field"><label>Email</label><div class="input focus filled">sofia.ramirez@example.com</div></div>
+        <div class="field"><label>Password</label><div class="input filled">stayhealthy123 <svg class="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div class="reqs"><span class="ok">✓ At least 8 characters</span> · <span class="ok">✓ Includes a number</span></div></div>
+        <div class="btns"><div class="btn primary">Login</div><div class="btn danger">Reset</div></div>
+        <div class="forgot"><a href="#">Forgot Password?</a></div>
+      </div>
+    </div>
+    <div class="frame-wrap">
+      <div class="frame-label">Login / Validation errors</div>
+      <div class="frame form-frame">
+        <h2>Login</h2>
+        <div class="sub">Are you a new member? <a href="#">Sign Up Here</a></div>
+        <div class="field"><label>Email</label><div class="input error filled">sofia.ramirez</div><div class="msg err">Enter a valid email, for example user@example.com.</div></div>
+        <div class="field"><label>Password</label><div class="input error">Enter your password <svg class="eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="msg err">Password is required.</div></div>
+        <div class="btns"><div class="btn primary">Login</div><div class="btn danger">Reset</div></div>
+        <div class="forgot"><a href="#">Forgot Password?</a></div>
+      </div>
+    </div>
+    <div class="notes"><b>Login form</b>
+      <ul><li>Email and password are required.</li><li>The eye icon shows or hides the password.</li><li>Password requirements turn green as they are met.</li><li>Validation runs after the user presses Login.</li><li>Margins: 40 px sides, 14 px between fields.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4a. Appointment booking: search -->
+<section class="sheet" id="appt_search_design">
+  <div class="sheet-head"><h1>04 · Appointment Booking — Search Doctor</h1><span>Search by specialty</span></div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <div class="frame-label">Search / Results open</div>
+      <div class="frame search-frame">
+        <h3>Find a doctor at your own ease</h3>
+        <div class="icon">⚕</div>
+        <div class="searchbar">🔍 Dent|</div>
+        <div class="results">
+          <div class="hl"><span>Dentist</span><small>SPECIALITY</small></div>
+          <div><span>Dermatologist</span><small>SPECIALITY</small></div>
+          <div><span>General Physician</span><small>SPECIALITY</small></div>
+          <div><span>Gynecologist/obstetrician</span><small>SPECIALITY</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><b>Search Doctor</b>
+      <ul><li>The list of specialties opens on focus and closes on blur.</li><li>Typing filters the list.</li><li>Choosing a specialty shows the matching doctor cards.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4b. Appointment booking: doctor card -->
+<section class="sheet" id="appt_doccard_design">
+  <div class="sheet-head"><h1>04 · Appointment Booking — Doctor Card</h1><span>Book · Booked</span></div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <div class="frame-label">Doctor Card / Variants</div>
+      <div class="frame cards">
+        <div class="card"><div class="top"><div class="avatar"><svg viewBox="0 0 16 16"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></div><div class="name">Dr. Jiao Yang</div><div class="spec-t">Dentist</div><div class="meta">9 years experience</div><div class="stars">★★★★★</div></div><div class="book">Book Appointment<small>No Booking Fee</small></div></div>
+        <div class="card"><div class="top"><div class="avatar"><svg viewBox="0 0 16 16"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></div><div class="name">Dr. Denis Raj</div><div class="spec-t">Dentist</div><div class="meta">24 years experience</div><div class="stars">★★★★☆</div></div><div class="book cancel">Cancel Appointment<small>No Booking Fee</small></div></div>
+        <div class="card"><div class="top"><div class="avatar"><svg viewBox="0 0 16 16"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></div><div class="name">Dr. Lyn Christie</div><div class="spec-t">Dentist</div><div class="meta">11 years experience</div><div class="stars">★★★☆☆</div></div><div class="book">Book Appointment<small>No Booking Fee</small></div></div>
+      </div>
+    </div>
+    <div class="notes"><b>Doctor Card</b>
+      <ul><li>Shows name, specialty, experience and rating.</li><li>Book Appointment opens the form: name, phone, date and time slot.</li><li>After booking, the button turns red and cancels the appointment.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Reviews -->
+<section class="sheet" id="reviews_design">
+  <div class="sheet-head"><h1>05 · Reviews</h1><span>Table · Feedback form</span></div>
+  <div class="frames">
+    <div class="frame-wrap">
+      <div class="frame-label">Reviews / Desktop</div>
+      <div class="frame reviews-frame">
+        <h3>Reviews</h3>
+        <table>
+          <tr><th>Serial Number</th><th>Doctor Name</th><th>Doctor Speciality</th><th>Provide feedback</th><th>Review Given</th></tr>
+          <tr><td>1</td><td>Dr. Jiao Yang</td><td>Dentist</td><td><span class="fb off">Review submitted</span></td><td><span style="color:#f5a623">★★★★★</span> Quick and painless visit.</td></tr>
+          <tr><td>2</td><td>Dr. Elizabeth Clark</td><td>Gynecologist/Obstetrician</td><td><span class="fb">Click Here</span></td><td style="color:#8a93a1">Not reviewed yet</td></tr>
+          <tr><td>3</td><td>Dr. Patrick Wong</td><td>Bone</td><td><span class="fb">Click Here</span></td><td style="color:#8a93a1">Not reviewed yet</td></tr>
+        </table>
+        <div class="review-card">
+          <h4>Give Your Feedback</h4><p>Dr. Elizabeth Clark · Gynecologist/Obstetrician</p>
+          <div class="field"><label>Name</label><div class="input filled">Sofia Ramirez</div></div>
+          <div class="field"><label>Review</label><div class="textarea">Clear explanations and no waiting time.</div></div>
+          <div class="field"><label>Rating</label><div class="big-stars">★★★★<span>★</span></div></div>
+          <div class="btns" style="margin-top:6px"><div class="btn primary">Submit</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="notes"><b>Reviews</b>
+      <ul><li>One row per consultation.</li><li>Click Here opens the feedback form.</li><li>Ratings go from 1 to 5 stars.</li><li>After submitting, the button is disabled and the review appears in the last column.</li></ul>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
