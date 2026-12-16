@@ -1,0 +1,24 @@
+$ npm run build
+
+> med_appt@0.0.0 build
+> vite build && rm -rf server/build && mv dist server/build
+
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 76 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.56 kB │ gzip:  0.69 kB
+dist/assets/index-BKZzY07z.css   17.69 kB │ gzip:  4.13 kB
+dist/assets/index-CY-PLHar.js   300.34 kB │ gzip: 92.00 kB
+
+✓ built in 226ms
+
+$ ls -lrt server/build
+total 152
+-rw-r--r--@ 1 user  staff   9522 Dec 16 12:48 favicon.svg
+-rw-r--r--@ 1 user  staff   5031 Dec 16 12:48 icons.svg
+drwxr-xr-x@ 3 user  staff     96 Dec 16 12:48 images
+-rw-r--r--@ 1 user  staff  52170 Dec 16 12:48 patient_report.pdf
+drwxr-xr-x@ 4 user  staff    128 Dec 16 12:48 assets
+-rw-r--r--@ 1 user  staff   1566 Dec 16 12:48 index.html

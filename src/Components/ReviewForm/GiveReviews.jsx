@@ -24,6 +24,8 @@ const StarRating = ({ value, onChange }) => (
 function GiveReviews({ doctor, onSubmit, onClose }) {
   // State variables using useState hook
   const [showWarning, setShowWarning] = useState(false);
+  // True once the review is submitted; the form is then disabled
+  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: sessionStorage.getItem('name') || '',
     review: '',
@@ -42,6 +44,7 @@ function GiveReviews({ doctor, onSubmit, onClose }) {
     // Check if all required fields are filled before submission
     if (formData.name.trim() && formData.review.trim() && formData.rating > 0) {
       setShowWarning(false);
+      setSubmitted(true);
       onSubmit(formData);
     } else {
       setShowWarning(true);
@@ -51,6 +54,7 @@ function GiveReviews({ doctor, onSubmit, onClose }) {
   return (
     <div className="give-review">
       <form onSubmit={handleSubmit} noValidate>
+        <fieldset disabled={submitted} className="give-review__fieldset">
         <h2>Give Your Feedback</h2>
         <p className="give-review__doctor">
           {doctor.name} · {doctor.speciality}
@@ -71,9 +75,13 @@ function GiveReviews({ doctor, onSubmit, onClose }) {
         </div>
         <div className="give-review__actions">
           {/* Submit button for form submission */}
-          <button type="submit" className="btn-submit">Submit</button>
+          {/* Submit button is disabled after the review is submitted */}
+          <button type="submit" className="btn-submit" disabled={submitted}>
+            {submitted ? 'Review submitted' : 'Submit'}
+          </button>
           <button type="button" className="btn-cancel" onClick={onClose}>Cancel</button>
         </div>
+        </fieldset>
       </form>
     </div>
   );
